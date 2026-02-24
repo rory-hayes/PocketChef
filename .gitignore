@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace
+
+# Node
+node_modules/
+backend/functions/lib/
+backend/functions/coverage/
+
+# Env
+.env
+.env.*
+
+# Local temp artifacts
+.tmp/

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Barcode Lookup Response",
+  "type": "object",
+  "required": ["barcode", "found", "item"],
+  "properties": {
+    "barcode": {
+      "type": "string"
+    },
+    "found": {
+      "type": "boolean"
+    },
+    "item": {
+      "type": ["object", "null"],
+      "properties": {
+        "barcode": { "type": "string" },
+        "name": { "type": "string" },
+        "canonicalName": { "type": "string" },
+        "brandName": { "type": "string" },
+        "quantityBaseUnit": { "type": "number", "minimum": 0 },
+        "baseUnit": { "type": "string" },
+        "macros": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+        "servingDescription": { "type": "string" },
+        "source": { "type": "string", "const": "fatsecret" }
+      },
+      "required": ["barcode", "name", "canonicalName", "quantityBaseUnit", "baseUnit", "macros", "source"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

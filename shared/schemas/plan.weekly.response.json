@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "week": {
+      "type": "object",
+      "properties": {
+        "weekStartDate": { "type": "string", "format": "date" },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "date": { "type": "string", "format": "date" },
+              "meals": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "slot": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+                    "servingMultiplier": { "type": "number" },
+                    "recipe": { "$ref": "common.json#/definitions/Recipe" }
+                  },
+                  "required": ["id", "slot", "servingMultiplier", "recipe"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["id", "date", "meals"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["weekStartDate", "days"],
+      "additionalProperties": false
+    },
+    "shoppingList": {
+      "type": "array",
+      "items": { "$ref": "common.json#/definitions/ShoppingListItem" }
+    }
+  },
+  "required": ["week", "shoppingList"],
+  "additionalProperties": false
+}

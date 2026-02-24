@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intake Estimate Response",
+  "type": "object",
+  "required": ["title", "macros", "confidence"],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "macros": {
+      "$ref": "./common.json#/definitions/MacroBreakdown"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

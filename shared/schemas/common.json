@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.json",
+  "definitions": {
+    "MacroBreakdown": {
+      "type": "object",
+      "properties": {
+        "proteinG": { "type": "number", "minimum": 0 },
+        "carbsG": { "type": "number", "minimum": 0 },
+        "fatG": { "type": "number", "minimum": 0 },
+        "calories": { "type": "number", "minimum": 0 }
+      },
+      "required": ["proteinG", "carbsG", "fatG", "calories"],
+      "additionalProperties": false
+    },
+    "PantrySnapshotItem": {
+      "type": "object",
+      "properties": {
+        "canonicalName": { "type": "string" },
+        "quantityBaseUnit": { "type": "number" },
+        "baseUnit": { "type": "string" },
+        "daysInKitchen": { "type": "integer", "minimum": 0 },
+        "estimatedShelfLifeDays": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["canonicalName", "quantityBaseUnit", "baseUnit", "daysInKitchen", "estimatedShelfLifeDays"],
+      "additionalProperties": false
+    },
+    "RecipeIngredient": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "canonicalName": { "type": "string" },
+        "quantityBaseUnit": { "type": "number" },
+        "baseUnit": { "type": "string" }
+      },
+      "required": ["name", "canonicalName", "quantityBaseUnit", "baseUnit"],
+      "additionalProperties": false
+    },
+    "Recipe": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "mealSlot": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "baseServings": { "type": "number" },
+        "ingredients": {
+          "type": "array",
+          "items": { "$ref": "common.json#/definitions/RecipeIngredient" }
+        },
+        "macrosPerServing": { "$ref": "common.json#/definitions/MacroBreakdown" },
+        "instructions": { "type": "array", "items": { "type": "string" } },
+        "dietTags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "title", "mealSlot", "baseServings", "ingredients", "macrosPerServing", "instructions", "dietTags"],
+      "additionalProperties": false
+    },
+    "ShoppingListItem": {
+      "type": "object",
+      "properties": {
+        "ingredientKey": { "type": "string" },
+        "displayName": { "type": "string" },
+        "category": { "type": "string" },
+        "missingQtyBaseUnit": { "type": "number" },
+        "baseUnit": { "type": "string" },
+        "displayQty": { "type": "string" },
+        "checked": { "type": "boolean" }
+      },
+      "required": ["ingredientKey", "displayName", "category", "missingQtyBaseUnit", "baseUnit", "displayQty", "checked"],
+      "additionalProperties": false
+    }
+  }
+}

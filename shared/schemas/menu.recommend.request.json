@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MenuRecommendRequest",
+  "type": "object",
+  "properties": {
+    "menuText": { "type": "string" },
+    "menuImageBase64": { "type": "string" },
+    "macroGoal": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+    "consumedToday": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+    "dietFilters": { "type": "array", "items": { "type": "string" } },
+    "excludedIngredients": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["macroGoal", "consumedToday", "dietFilters", "excludedIngredients"],
+  "anyOf": [
+    { "required": ["menuText"] },
+    { "required": ["menuImageBase64"] }
+  ],
+  "additionalProperties": false
+}

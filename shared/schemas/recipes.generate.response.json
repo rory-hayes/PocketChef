@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "recipes": {
+      "type": "array",
+      "items": { "$ref": "common.json#/definitions/Recipe" }
+    }
+  },
+  "required": ["recipes"],
+  "additionalProperties": false
+}

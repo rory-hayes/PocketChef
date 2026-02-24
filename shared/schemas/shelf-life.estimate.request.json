@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ingredientName": { "type": "string" },
+    "storageContext": { "type": "string", "enum": ["pantry", "fridge", "freezer"] }
+  },
+  "required": ["ingredientName", "storageContext"],
+  "additionalProperties": false
+}

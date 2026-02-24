@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MenuRecommendResponse",
+  "type": "object",
+  "properties": {
+    "recommendedMealName": { "type": "string" },
+    "estimatedMacros": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+    "fitScore": { "type": "number", "minimum": 0, "maximum": 1 },
+    "rationale": { "type": "string" },
+    "alternatives": { "type": "array", "items": { "type": "string" } },
+    "remainingTarget": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+    "remainingAfterRecommendation": { "$ref": "./common.json#/definitions/MacroBreakdown" },
+    "notes": { "type": "string" }
+  },
+  "required": [
+    "recommendedMealName",
+    "estimatedMacros",
+    "fitScore",
+    "rationale",
+    "alternatives",
+    "remainingTarget",
+    "remainingAfterRecommendation"
+  ],
+  "additionalProperties": false
+}

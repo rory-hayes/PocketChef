@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "macroGoal": { "$ref": "common.json#/definitions/MacroBreakdown" },
+    "dietFilters": { "type": "array", "items": { "type": "string" } },
+    "pantrySnapshot": { "type": "array", "items": { "$ref": "common.json#/definitions/PantrySnapshotItem" } },
+    "mealSlot": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+    "excludedIngredients": { "type": "array", "items": { "type": "string" } },
+    "preferredIngredients": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["macroGoal", "dietFilters", "pantrySnapshot", "mealSlot", "excludedIngredients"],
+  "additionalProperties": false
+}

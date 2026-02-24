@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inputName": { "type": "string" },
+          "canonicalName": { "type": "string" },
+          "quantityBaseUnit": { "type": "number" },
+          "baseUnit": { "type": "string" },
+          "macros": { "$ref": "common.json#/definitions/MacroBreakdown" }
+        },
+        "required": ["inputName", "canonicalName", "macros"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["matches"],
+  "additionalProperties": false
+}

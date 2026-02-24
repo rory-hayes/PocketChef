@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "weekStartDateISO": { "type": "string", "format": "date-time" },
+    "mealSlots": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+      "minItems": 1
+    },
+    "pantrySnapshot": { "type": "array", "items": { "$ref": "common.json#/definitions/PantrySnapshotItem" } },
+    "macroGoals": { "$ref": "common.json#/definitions/MacroBreakdown" },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "dietFilters": { "type": "array", "items": { "type": "string" } },
+        "dislikedIngredients": { "type": "array", "items": { "type": "string" } },
+        "preferredIngredients": { "type": "array", "items": { "type": "string" } },
+        "tolerancePercent": { "type": "integer", "minimum": 5, "maximum": 25 }
+      },
+      "required": ["dietFilters", "dislikedIngredients", "tolerancePercent"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["weekStartDateISO", "mealSlots", "pantrySnapshot", "macroGoals", "preferences"],
+  "additionalProperties": false
+}

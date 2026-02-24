@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intake Estimate Request",
+  "type": "object",
+  "required": ["description"],
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Free-text description of what the user ate."
+    },
+    "imageBase64": {
+      "type": "string",
+      "description": "Optional JPEG/PNG base64 image payload to improve estimate quality."
+    }
+  },
+  "additionalProperties": false
+}

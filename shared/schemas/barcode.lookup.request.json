@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Barcode Lookup Request",
+  "type": "object",
+  "required": ["barcode"],
+  "properties": {
+    "barcode": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 32
+    }
+  },
+  "additionalProperties": false
+}
